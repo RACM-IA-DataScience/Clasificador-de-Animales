@@ -57,7 +57,10 @@ st.title("Clasificador de Animales")
 st.write("Sube una imagen para predecir a qué animal corresponde.")
 
 # Selector del archivo de pesos del modelo
-weights_file = Path("model.pth")  # Cambia por la ruta de tu modelo guardado
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+weights_file = PROJECT_ROOT / "models" / "model.pth"
+if not weights_file.exists():
+    weights_file = Path("model.pth")
 
 if not weights_file.exists():
     st.warning(f"No se encontró el archivo de modelo `{weights_file}`. Asegúrate de haber ejecutado el entrenamiento y guardado los pesos.")

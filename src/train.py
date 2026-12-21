@@ -11,7 +11,7 @@ def train():
 
     # 1. Cargar DataLoaders inyectando explícitamente el directorio
     print("Cargando datos...")
-    data_directory = r"C:\Users\rober\Downloads\Clasificador_de_Animales\data"
+    data_directory = str(Path(__file__).resolve().parent.parent / "data")
 
     train_loader, val_loader, test_loader, class_names = create_dataloaders(
         data_dir=data_directory,
@@ -103,7 +103,9 @@ def train():
     print(f"Resultados de Prueba | Test Loss: {test_loss:.4f} - Test Acc: {test_acc * 100:.2f}%")
 
     # 6. Guardado seguro usando state_dict en lugar del modelo completo
-    output_path = Path("model.pth")
+    models_dir = Path(__file__).resolve().parent.parent / "models"
+    models_dir.mkdir(parents=True, exist_ok=True)
+    output_path = models_dir / "model.pth"
     torch.save(model.state_dict(), output_path)
     print(f"\nEntrenamiento finalizado. Pesos del modelo guardados en: {output_path.resolve()}")
 

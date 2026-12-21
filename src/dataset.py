@@ -24,7 +24,7 @@ class TransformedSubset(Dataset):
 
 
 def create_dataloaders(
-    data_dir: str = r"C:\Users\rober\Downloads\Clasificador_de_Animales\data",
+    data_dir: str = str(Path(__file__).resolve().parent.parent / "data"),
     train_split_ratio: float = 0.7,
     val_split_ratio: float = 0.15,
     batch_size: int = 32,
